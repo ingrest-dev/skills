@@ -29,6 +29,9 @@ link there.
 If the link is lost or expired, `sudo ingrest setup-token` issues a new one and the old one stops working. After the
 setup, `sudo ingrest url` prints the panel addresses.
 
+An AI agent can run the install for you: the [agent skills](https://ingrest.com/docs/server/api/#agent-skills) check the release
+signature before they run the installer.
+
 ## What the installer changes
 
 - Upgrades system packages (`apt-get full-upgrade`) on a first install only: if Ingrest is already installed, packages

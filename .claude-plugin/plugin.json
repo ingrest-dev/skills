@@ -1,6 +1,6 @@
 {
   "name": "ingrest",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Install the Ingrest server panel on Debian or Ubuntu with a checked release signature, then run sites, apps, PostgreSQL, backups, updates and security through it.",
   "author": {
     "name": "Ingrest",

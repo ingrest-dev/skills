@@ -34,3 +34,16 @@ The MCP server is on by default.
 On the server itself, `sudo ingrest mcp` serves MCP over stdio through the local socket, with no token, with the `*` and
 `sudo` scopes; with `--destructive`, dangerous tools are available too, still in two steps. The panel's MCP settings
 (off, **Read-only**) apply here as well.
+
+## Agent skills
+
+[Ingrest skills](https://github.com/ingrest-dev/skills) teach an agent to install the panel and work with it: sites and
+certificates, deploys, PostgreSQL, backups, updates, security, getting back in after lost access. They work in Claude Code,
+Codex, Copilot and other agents that support Agent Skills. With MCP connected the agent acts through the panel; without
+it, it guides you through the UI and runs read-only checks over SSH.
+
+```sh
+claude plugin marketplace add ingrest-dev/skills
+claude plugin install ingrest@ingrest
+npx skills add ingrest-dev/skills   # other agents
+```
