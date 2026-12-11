@@ -117,10 +117,10 @@ Check the install with `ingrest doctor`. On a fresh install two warnings are exp
 
 ### Hand over the sign-in link (always)
 
-The install log ends with one-time setup links, and they stay in the journal. Do not pass those on: run
+Near its end the install log prints one-time setup links, and they stay in the journal. Do not pass those on: run
 `ssh root@HOST ingrest setup-token`, which issues fresh links and makes the ones in the journal stop working. It also
 prints the SHA-256 fingerprint of the panel's self-signed certificate. Show the new links only to the user.
-If an administrator already exists (a reinstall after setup), the log ends with the panel URLs instead and
+If an administrator already exists (a reinstall after setup), the log shows the panel URLs instead and
 `setup-token` refuses; `ingrest url` prints them again.
 
 ### Clean up
