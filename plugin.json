@@ -1,0 +1,15 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "ingrest",
+  "version": "0.1.1",
+  "description": "Install the Ingrest server panel on Debian or Ubuntu with a checked release signature, then run sites, apps, PostgreSQL, backups, updates and security through it.",
+  "author": {
+    "name": "Ingrest",
+    "email": "dev@ingrest.com",
+    "url": "https://ingrest.com"
+  },
+  "homepage": "https://ingrest.com/docs/",
+  "repository": "https://github.com/ingrest-dev/skills",
+  "license": "Apache-2.0",
+  "keywords": ["server", "vps", "control-panel", "self-hosted", "nginx", "docker", "postgresql", "backups", "devops"]
+}

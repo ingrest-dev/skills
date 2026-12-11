@@ -22,6 +22,20 @@ claude plugin marketplace add ingrest-dev/skills
 claude plugin install ingrest@ingrest
 ```
 
+Codex:
+
+```sh
+codex plugin marketplace add ingrest-dev/skills
+codex plugin add ingrest@ingrest
+```
+
+GitHub Copilot CLI:
+
+```sh
+copilot plugin marketplace add ingrest-dev/skills
+copilot plugin install ingrest@ingrest
+```
+
 Any agent that supports Agent Skills:
 
 ```sh
