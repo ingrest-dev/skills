@@ -1,5 +1,7 @@
 # Ingrest skills
 
+<a href="https://skills.sh/ingrest-dev/skills"><img alt="skills.sh" src="https://skills.sh/b/ingrest-dev/skills?style=for-the-badge" height="28"></a>
+
 Agent skills for [Ingrest](https://github.com/ingrest-dev/ingrest), a self-hosted server panel for Debian and Ubuntu:
 sites on nginx with certificates, Docker apps and git deploys, PostgreSQL, backups, a firewall with a WAF,
 vulnerability scans and updates with rollback. The skills install the panel on a server you own and help you run the
