@@ -1,0 +1,15 @@
+{
+  "name": "ingrest",
+  "description": "Skills for the Ingrest server panel",
+  "owner": {
+    "name": "Ingrest",
+    "email": "dev@ingrest.com"
+  },
+  "plugins": [
+    {
+      "name": "ingrest",
+      "source": "./",
+      "description": "Install the Ingrest server panel and run a server through it: sites, apps, PostgreSQL, backups, updates, security and MCP."
+    }
+  ]
+}
