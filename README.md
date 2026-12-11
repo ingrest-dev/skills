@@ -26,6 +26,8 @@ Any agent that supports Agent Skills:
 npx skills add ingrest-dev/skills
 ```
 
+The skills are listed on [skills.sh](https://skills.sh/ingrest-dev/skills).
+
 Or copy the folders from `skills/` into your agent's skills directory.
 
 ## Try it
