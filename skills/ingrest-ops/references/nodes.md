@@ -26,8 +26,8 @@ the `X-Ingrest-Node` header or the `?node=` parameter.
 - Turning the endpoint off drops every connection and deletes unused codes. After a port change, connected servers keep
   the current connection, but after a drop they reconnect only once the endpoint works on the old port again; otherwise
   create a code for them with **Reconnect**: it keeps the server's name and place in the list.
-- A **Reconnect** code is refused and used up while the server is connected or being moved by another code, and for 3
-  minutes after that: stop the old agent first. Within 3 minutes after the controller starts, turns on the endpoint or
+- A **Reconnect** code run by a new agent is refused and used up while the server is connected or being moved by another
+  code, and for 3 minutes after that: stop the old agent first. Within 3 minutes after the controller starts, turns on the endpoint or
   changes its port, the code is refused too but stays valid: run it again later.
 - If a server is down for 5 minutes, an alert is raised.
 - Update the controller first. It manages servers one API level behind (marked "older"). Servers do not auto-update

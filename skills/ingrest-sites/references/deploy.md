@@ -49,5 +49,4 @@ The last 5 releases are kept. **Roll back** runs a saved image without a rebuild
 A pull request gets a copy of the app at `<app>-pr-<number>.<domain>`; this needs a wildcard DNS record. A preview is
 removed when the pull request is closed or merged, or after 7 days without new commits. At most 5 run at once. Compose and ready images have no previews.
 
-By default previews get no database variables and do not join the PostgreSQL instance network: **Connect previews to
-the app database** turns that on. The release command never runs in a preview.
+**Connect previews to the app database** is off by default.

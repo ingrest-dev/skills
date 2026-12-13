@@ -44,10 +44,9 @@ If you turn off a site's access log, the site also drops out of analytics, Shiel
 Shared nginx settings are in **Web server**: performance, cache, hidden files, modules, stub pages, config files and
 history. The ModSecurity module for WAF is off by default and is turned on in the **Modules and image** tab.
 
-**Hidden files** answer 404 on every site, even when the file is in the site folder or the application serves it. By default
-every group is on except **Source maps** and **README and licenses**: among others, `*.conf`, `*.ini` and `*.inc` configs,
-`package.json` and lock files, logs, backups and site archives, and paid downloads and customer exports of shops are hidden.
-If a site needs such a file, add it to **Exceptions** on the site's **Security** tab.
+In **Hidden files** every group is on by default except **Source maps** and **README and licenses**. A file that answers
+404 although it exists may be on this list: configs such as `*.conf` or `*.ini`, lock files, logs, backups and shop
+downloads are hidden too.
 
 **History** keeps config versions, and any of them can be restored.
 

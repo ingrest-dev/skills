@@ -25,7 +25,8 @@ The MCP server is on by default.
   connection can pick the other set with the `profile` parameter or `ingrest mcp --profile`.
 - **Read-only** hides everything that changes the server.
 - Dangerous actions run in two steps: the first call returns a plan with a preview of the change, the second with only
-  its `plan_id` runs it. A plan lives 5 minutes.
+  its `plan_id` runs it. A plan lives 5 minutes; with
+  **Confirm destructive actions** (on by default) it waits 30 minutes for approval and then 10 minutes for the second call.
 - Replies are short: search in the **Compact** set gives one line per tool with its arguments, long lists come in pages
   of 50.
 - **Confirm destructive actions**: the plan waits until a person approves it in the panel.

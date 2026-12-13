@@ -25,7 +25,7 @@ chosen moment: **Storage as of**.
 
 - Sources: PostgreSQL databases, system Docker volumes (containers can be paused for the snapshot), folders and the panel itself: the
   database, `/opt/ingrest/etc` and certificates.
-- Folders holding a `CACHEDIR.TAG` file are copied without their contents.
+- Folders holding a standard `CACHEDIR.TAG` file (starting with its signature line) are copied without their contents.
 - The format is picked at creation: **restic repository** (default: encryption and deduplication) or **Plain archives**:
   tar.zst and .sql.zst files that can be read without restic. Archives are not encrypted; encryption (rclone crypt)
   exists only for rclone storages and is chosen when the storage is created.
@@ -48,8 +48,9 @@ critical alert is raised.
 
 Single items of a backup can be restored.
 
-A folder or volume from a restic repository is first restored into a temporary folder next to the target when there is
-enough space and inodes there; if the restore fails, the previous files stay. Otherwise, and always for plain archives, files are written in place. A
+A folder or volume from a restic repository is first downloaded into a temporary folder next to the target when the
+folder above it is owned by root, writable only by root, on the same file system and has enough space and inodes; if the
+download fails, the previous files stay. Otherwise, and always for plain archives, files are written in place. A
 folder that holds other mounted file systems cannot be restored over: unmount them first.
 
 ## Keys
