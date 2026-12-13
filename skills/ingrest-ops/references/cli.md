@@ -28,7 +28,7 @@ Every command runs as root on the server. `ingrest <command> -h` shows the flags
 
 | Command                          | What it does                                                              |
 | -------------------------------- | ------------------------------------------------------------------------- |
-| `ingrest doctor`                 | Checks the config, keys, database, service and server requirements.       |
+| `ingrest doctor`                 | Checks the config, keys, database, service and server requirements; warns about test settings `dev.*`. |
 | `ingrest service install`        | Installs, enables and starts the systemd unit.                            |
 | `ingrest service uninstall`      | Stops and removes the systemd unit.                                       |
 | `ingrest uninstall`              | Removes the panel; without `--yes` it only prints the plan. See [Install](https://ingrest.com/docs/start/install/). |

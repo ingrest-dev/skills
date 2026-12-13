@@ -36,7 +36,7 @@ hour.
 Off by default. Bans an address in the firewall for 24 hours if within 10 minutes it collected 10 rule blocks, 30 rate
 limit rejections or 100 4xx responses. A repeat ban within 30 days doubles, up to 30 days. IPv6 is banned by /64. Never banned: the allowlist,
 firewall exceptions (countries, ASNs, lists), localhost, addresses with an open panel session and the
-proxies themselves. An address that comes through a trusted proxy (Cloudflare or custom) is banned in the web server on
+proxies themselves (a proxy range wider than /8, or /16 for IPv6, does not count). An address that comes through a trusted proxy (Cloudflare or custom) is banned in the web server on
 every site with the same proxies and gets 403. On Cloudflare sites only CF-Connecting-IP counts. In the web server, 16 banned
 /64s of one /48 ban the whole /48. With the firewall off, only web server bans block.
 

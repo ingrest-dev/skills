@@ -23,7 +23,11 @@ issued, the site works over HTTP.
 - **Domains & network.** The first domain is the primary one; extra domains are served by the same site and go into the
   certificate. **Canonical name** sends the other names to one domain with code 301.
 - **Routes.** Single paths can go to another proxy, to PHP-FPM, or be closed with their own IP and password rules (site
-  users). For everything else there are **Own directives**. A confirmation (sudo) is needed for own directives, edits on
+  users). The rules of such a **protected path** also cover regex routes and regex blocks of own directives that match under
+  it, unless they set access rules of their own. A PHP-FPM route answers 404 to PHP files in upload, cache and library folders (`uploads/`, `upload/`,
+  `images/`, `img/`, `tmp/`, `logs/`, `storage/`, `vendor/`, `wp-content/cache/`, `wp-content/upgrade/`, `sites/*/files/`, `/media/` and more), so a
+  script dropped there does not run. To run PHP from such a folder, add your own `location ^~ /path/` block with a nested
+  PHP location in **Own directives**. For everything else there are **Own directives**. A confirmation (sudo) is needed for own directives, edits on
   the **Config** tab, listen addresses, new or retargeted streams, sites on the panel domain and restoring a version from
   **History**.
 - **Performance.** Response cache (including a 1-second microcache), browser cache, gzip, brotli and zstd compression.
@@ -40,6 +44,11 @@ If you turn off a site's access log, the site also drops out of analytics, Shiel
 Shared nginx settings are in **Web server**: performance, cache, hidden files, modules, stub pages, config files and
 history. The ModSecurity module for WAF is off by default and is turned on in the **Modules and image** tab.
 
+**Hidden files** answer 404 on every site, even when the file is in the site folder or the application serves it. By default
+every group is on except **Source maps** and **README and licenses**: among others, `*.conf`, `*.ini` and `*.inc` configs,
+`package.json` and lock files, logs, backups and site archives, and paid downloads and customer exports of shops are hidden.
+If a site needs such a file, add it to **Exceptions** on the site's **Security** tab.
+
 **History** keeps config versions, and any of them can be restored.
 
 ## Limits
@@ -48,6 +57,6 @@ history. The ModSecurity module for WAF is off by default and is turned on in th
   server → Config files**. Most edits are read back into the form. Maintenance mode, canonical name, browser cache, basic
   auth users, the certificate, Shield and WAF lines and hidden file exceptions are set only in the form. While
   maintenance mode is on, only domains, access and logs are read back; a fully custom config is not read into the form.
-- Protective lines (hidden files, bans, the PHP source guard) are added to site files by the panel update itself. Other
+- Protective lines (hidden files, bans, protected path access, the PHP source and upload guards) are added to site files by the panel update itself. Other
   generator changes wait for you: the **Config** tab shows **Panel update for this file**; review and apply it (the fix
-  for PHP stalls under load arrives this way). Own directives get no PHP source guard.
+  for PHP stalls under load arrives this way). Own directives get neither PHP guard.

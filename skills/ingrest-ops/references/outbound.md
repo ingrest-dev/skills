@@ -13,6 +13,9 @@ shows where each container connects and lets you allow only what is needed.
 - The cache is on. If upstreams are down, cached answers are served for up to 24 more hours.
 - Single domains can be sent to your own servers.
 - A log of recent queries can be turned on; it is kept only in memory.
+- **Use for the host too** sends the server itself through this DNS (needs systemd-resolved). The panel's setting
+  overrides other resolved configs, DNS-over-TLS included; if something still takes the server around it, the
+  "Changed outside the panel" alert is raised.
 
 Turning it on needs a Docker restart (with live-restore, containers keep running) and container restarts. The plan
 before turning it on shows what exactly restarts.
@@ -25,7 +28,9 @@ dry run shows which names from the last 7 days the rule would match. Rules do no
 ## Connections
 
 - Connections are visible only when [Runtime](runtime.md) is on, and only TCP.
-- For the first 7 days new destinations raise no alerts: the panel learns the normal behaviour.
+- For the first 7 days new destinations raise no alerts: the panel learns the normal behaviour. After that, a new
+  address raises none either when it belongs to a known name or, for a connection without a name, to a known network
+  (AS), and the program and port are the same.
 - A container **Allowlist** works in **Report** mode (reports violations) or **Enforce**. Enforce needs both DNS and
   connections, and the container has to be restarted after DNS is turned on. Only for containers on the root Docker
   daemon.

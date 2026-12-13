@@ -35,6 +35,7 @@ project in its folder and restarts nothing.
   changing anything; **Apply** runs `docker compose up -d --remove-orphans`.
 - Stack volumes can be snapshotted before an apply.
 - **History** keeps past versions of the files. **Down** stops the stack; files and named volumes stay.
+- If a panel restart cuts off an apply, services it had already stopped stay stopped until the next **Apply**.
 
 ## Docker and rootless
 

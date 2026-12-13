@@ -14,11 +14,12 @@ metadata:
 1. **Ingrest MCP connected.** The panel serves one of two tool sets:
    - compact (the panel default): `ingrest_search`, `ingrest_read`, `ingrest_write`, `ingrest_destroy`. Find an
      operation with `ingrest_search` (words or a domain: `backups`, `alerts`, `updates`, `vulns`, `firewall`,
-     `nodes`...), read its schema with `tool=<name>`, call it through the call tool of its kind;
+     `nodes`...; one line per tool with its arguments), get argument types with `tool=<name>`, call it through the
+     call tool of its kind;
    - full (`?profile=full` or `--profile=full`; the Connection card's Claude Code and SSH commands use it): one tool
      per operation, named `<domain>_<verb>` (`backups_get`, `panel_doctor`, `jobs_wait`), called directly.
 
-   Follow `job_id` with `jobs_wait`. Destructive tools return a plan first: show it and call again with the same
+   Follow `job_id` with `jobs_wait id=<job_id>` (`timeout_s` up to 55) until `done`. Destructive tools return a plan first: show it and call again with the same
    `plan_id` only after the user agrees. `mcp_whoami` shows what this connection may do. On a multi-server panel pass
    `node` (ids from `nodes_list`).
 
@@ -162,11 +163,16 @@ Token advice (**API and MCP → New token**):
 
 One panel (the controller) manages others: **Nodes → Node endpoint** on the controller, a join code (single use, one
 hour, full access), then `sudo ingrest node join <code>` on the other server. Sign-in, tokens and MCP stay on the
-controller; pick the server with `node`. Update the controller first.
+controller; pick the server with `node`. Update the controller first: a node refuses changes from an older one.
+
+A node whose agent was reinstalled or lost the controller comes back with **Reconnect** on its row (a reconnect code
+run like a join code). The code is used up if the node is still connected or went offline less than 3 minutes ago:
+stop the old agent and wait first.
 
 ## Diagnostics
 
-- `panel_doctor` over MCP, or `sudo ingrest doctor`: config, keys, database, service, host requirements.
+- `panel_doctor` over MCP, or `sudo ingrest doctor`: config, keys, database, service, host requirements. A `dev`
+  warning means test settings were left in the panel config: remove the `dev:` block, they do not belong in production.
 - **Jobs** for long operations and their logs; **Audit** for who changed what (hash chain, `audit_verify`).
 - "Changed outside the panel" alerts link to the fix and close once the cause is gone.
 - **Logs** search covers nginx, containers, journald, the panel and security events; **Metrics** has a disk fill forecast.

@@ -8,7 +8,7 @@
 
 A few dozen rules come built in: CPU or memory above 90% for five minutes, a disk 85% full, a container restarted 3
 times in 10 minutes, a certificate expiring in 14 days, a backup older than 26 hours, a node down for 5 minutes, changes
-outside the panel, a panel sign-in, **Token from a new network** and others. Off by default: "Site down", "Traffic from a new country", "Autoban spike",
+outside the panel, a panel sign-in, **Token from a new network**, **Test settings on** (`dev.*` in the panel config) and others. Off by default: "Site down", "Traffic from a new country", "Autoban spike",
 "Connection without DNS" and "Host service failed".
 
 Channels can be added to or removed from several selected rules at once.

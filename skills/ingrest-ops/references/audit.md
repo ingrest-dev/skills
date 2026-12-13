@@ -5,7 +5,7 @@
 ## Audit
 
 **Audit** records every change through the UI, API, MCP and CLI: who, from where, what and with which result.
-Passwords, tokens, keys and credentials in URLs are masked.
+MCP calls also record the tool name. Passwords, tokens, keys and credentials in URLs are masked.
 
 Each entry stores the hash of the previous one. When the page opens, the panel checks the chain and shows whether it is
 intact: an entry in the middle of the log cannot be changed or deleted unnoticed. The log can be exported to JSONL or

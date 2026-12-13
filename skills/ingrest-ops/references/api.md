@@ -24,8 +24,10 @@ The MCP server is on by default.
 - **Tools**: **Compact** (the default) has 4 tools that find and call any operation; **Full** has a tool per operation. A
   connection can pick the other set with the `profile` parameter or `ingrest mcp --profile`.
 - **Read-only** hides everything that changes the server.
-- Dangerous actions run in two steps: the first call returns a plan, the second with the same `plan_id` runs it. A plan
-  lives 5 minutes.
+- Dangerous actions run in two steps: the first call returns a plan with a preview of the change, the second with only
+  its `plan_id` runs it. A plan lives 5 minutes.
+- Replies are short: search in the **Compact** set gives one line per tool with its arguments, long lists come in pages
+  of 50.
 - **Confirm destructive actions**: the plan waits until a person approves it in the panel.
 - OAuth clients connect on their own; a person approves the sign-in in the panel and picks the access level.
 - The **Connection** card has ready setup for Claude Code, Codex (`config.toml` or `codex mcp login`), Claude and
@@ -47,3 +49,5 @@ claude plugin marketplace add ingrest-dev/skills
 claude plugin install ingrest@ingrest
 npx skills add ingrest-dev/skills   # other agents
 ```
+
+The skills are also listed on [skills.sh](https://skills.sh/ingrest-dev/skills).

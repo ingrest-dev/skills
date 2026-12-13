@@ -15,6 +15,8 @@
 
 - A new database without an owner gets a role of the same name; the password can be shown again with a confirmation (sudo).
 - A read-only role sees existing and future tables of the `public` schema.
+- **Extensions** are installed as the superuser: into the first schema of the database `search_path` that a superuser
+  owns, else into `public`.
 - On a password change, linked apps from Deploy and Library get the new password at once and restart.
 - **Server access**: by password from any address (like the official image), only from the instance network and the
   server itself, or each role only to the database of its own name. A setting that would cut off the panel rolls back.
