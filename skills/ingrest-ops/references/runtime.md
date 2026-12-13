@@ -24,4 +24,4 @@ On by default:
 Noisy, on request: **Shell from an app** and **Shell from a host service**.
 
 You can add your own rules: program starts or file writes by path. Unwanted hits are removed with an ignore by rule,
-container, program or path. Build steps inside BuildKit are skipped by the rules. Findings are kept 30 days.
+container, program or path. File writes of BuildKit build steps raise no findings, and their shells do not trip the built-in shell rule. Findings are kept 30 days.

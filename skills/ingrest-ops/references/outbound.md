@@ -14,7 +14,7 @@ shows where each container connects and lets you allow only what is needed.
 - Single domains can be sent to your own servers.
 - A log of recent queries can be turned on; it is kept only in memory.
 - **Use for the host too** sends the server itself through this DNS (needs systemd-resolved). The panel's setting
-  overrides other resolved configs, DNS-over-TLS included; if something still takes the server around it, the
+  overrides other resolved configs, DNS-over-TLS included; if another resolved setting still takes the server around it, the
   "Changed outside the panel" alert is raised.
 
 Turning it on needs a Docker restart (with live-restore, containers keep running) and container restarts. The plan

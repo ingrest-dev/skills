@@ -140,9 +140,9 @@ A cautious rollout in steps; going straight to blocking is the user's call:
 | **Panel update for this file** on the Config tab | A generator change waits for review: show the diff and apply it. |
 | Visitors blocked unexpectedly | Shield matches and autoban bans: direct bans in **Firewall → Addresses**; behind a proxy (**Real client IP** set) they are web server bans, lifted from the address in Shield. |
 | WAF false positives | Exclusion by CRS rule number and path instead of lowering paranoia for the whole site. |
-| A Shield rule does nothing on a site | The site's Shield mode is **Off** or **Log** there; over the API and MCP the reply to saving the rule names those sites. |
+| A Shield rule does nothing on a site | The site's Shield mode is **Off** or **Log** there. For a rule on chosen sites, the reply to saving it (API, MCP) names such sites. |
 | A real file answers 404 | It matches the web server's **Hidden files** list (secrets, backups, dumps, logs, build and agent files). Prefer a site exception (site **Security → Hidden files → Exceptions**) to turning a group off for every site. |
-| A PHP script in `uploads/`, `cache/`, `vendor/` or similar answers 404 | PHP-FPM routes do not run PHP from upload, cache and library folders. If the app really needs it, add a `location ^~ /path/` block with a nested PHP location in **Own directives**. |
+| A PHP script in `uploads/`, `tmp/`, `storage/`, `vendor/`, `wp-content/cache/` or similar answers 404 | PHP-FPM routes do not run PHP from upload, cache and library folders. If the app really needs it, add a `location ^~ /path/` block with a nested PHP location in **Own directives**. |
 
 ## References
 
