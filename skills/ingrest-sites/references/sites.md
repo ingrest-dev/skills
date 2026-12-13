@@ -18,6 +18,12 @@ issued, the site works over HTTP.
 | Redirect      | Sends every request to another address, with code 301 by default.                |
 | TCP/UDP stream | Forwards a port, or TLS by SNI on 443. Shield, WAF and analytics do not apply. |
 
+A PHP app (Laravel, Symfony, WordPress) is a **Static files** site: in the wizard pick **Unknown paths → /index.php**, and it
+adds a PHP-FPM route for `\.php$` to the given address. nginx serves the files of the site folder itself and passes PHP to
+PHP-FPM, so the site folder holds the public folder of the app, `index.php` included, and the script root points at the same
+files inside the container. This replaces a hand-written `location /` with `try_files` in **Own directives**, which gets
+none of the PHP guards.
+
 ## Site settings
 
 - **Domains & network.** The first domain is the primary one; extra domains are served by the same site and go into the

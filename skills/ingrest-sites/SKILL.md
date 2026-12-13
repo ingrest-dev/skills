@@ -55,7 +55,8 @@ Order that avoids most failures:
    | Need | Type |
    | --- | --- |
    | App in a container or on another host | Reverse proxy |
-   | Built SPA or static HTML | Static files (**SPA fallback** for client-side routing) |
+   | Built SPA or static HTML | Static files (**Unknown paths → /index.html** for client-side routing) |
+   | PHP app (Laravel, Symfony, WordPress) with PHP-FPM | Static files, **Unknown paths → /index.php**: the wizard adds the PHP-FPM route; the site folder holds the app's public folder |
    | Move a domain | Redirect (301 by default) |
    | Non-HTTP port, or TLS passthrough by SNI on 443 | TCP/UDP stream (no Shield, WAF or analytics) |
    | App built from a repository | Not a site: use **Deploy**, it creates the site itself |
@@ -141,6 +142,7 @@ A cautious rollout in steps; going straight to blocking is the user's call:
 | Visitors blocked unexpectedly | Shield matches and autoban bans: direct bans in **Firewall → Addresses**; behind a proxy (**Real client IP** set) they are web server bans, lifted from the address in Shield. |
 | WAF false positives | Exclusion by CRS rule number and path instead of lowering paranoia for the whole site. |
 | A Shield rule does nothing on a site | The site's Shield mode is **Off** or **Log** there. For a rule on chosen sites, the reply to saving it (API, MCP) names such sites. |
+| PHP app: `/` answers 403, app routes 404 | The site has no front controller: set **Unknown paths → /index.php** on the root `/` (`static.front_controller` with `sites_patch`); it needs a PHP-FPM route. |
 | A real file answers 404 | It matches the web server's **Hidden files** list (secrets, backups, dumps, logs, build and agent files). Prefer a site exception (site **Security → Hidden files → Exceptions**) to turning a group off for every site. |
 | A PHP script in `uploads/`, `tmp/`, `storage/`, `vendor/`, `wp-content/cache/` or similar answers 404 | PHP-FPM routes do not run PHP from upload, cache and library folders. If the app really needs it, add a `location ^~ /path/` block with a nested PHP location in **Own directives**. |
 
