@@ -24,11 +24,16 @@ The MCP server is on by default.
 - **Tools**: **Compact** (the default) has 4 tools that find and call any operation; **Full** has a tool per operation. A
   connection can pick the other set with the `profile` parameter or `ingrest mcp --profile`.
 - **Read-only** hides everything that changes the server.
-- Dangerous actions run in two steps: the first call returns a plan with a preview of the change, the second with only
-  its `plan_id` runs it. A plan lives 5 minutes; with
+- Dangerous actions run in two steps: the first call returns a plan with a preview of the change (only the fields that
+  differ from the call; `detail=full` shows everything), the second with only its `plan_id` runs it. A plan lives 5
+  minutes; with
   **Confirm destructive actions** (on by default) it waits 30 minutes for approval and then 10 minutes for the second call.
-- Replies are short: search in the **Compact** set gives one line per tool with its arguments, long lists come in pages
-  of 50.
+- Replies are short: search in the **Compact** set gives one line per tool with its arguments and names the list its ids
+  come from; one search takes several queries at once. Long lists come in pages of 50, history (jobs, audit, updates,
+  runs) as the newest 20. Lists over 8 KiB come compact: empty fields dropped, long texts cut with their size, log lines
+  grouped into patterns, one line per vulnerability and target; `detail=full` returns every field.
+- Sites, apps, containers and nodes can be named in place of their id, a site also by its domain. Time filters take
+  `1h`, `30m`, `2d`.
 - **Confirm destructive actions**: the plan waits until a person approves it in the panel.
 - OAuth clients connect on their own; a person approves the sign-in in the panel and picks the access level.
 - The **Connection** card has ready setup for Claude Code, Codex (`config.toml` or `codex mcp login`), Claude and

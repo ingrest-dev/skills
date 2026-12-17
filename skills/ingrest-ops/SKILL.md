@@ -16,6 +16,8 @@ metadata:
      operation with `ingrest_search` (words or a domain: `backups`, `alerts`, `updates`, `vulns`, `firewall`,
      `nodes`...; one line per tool with its arguments), get argument types with `tool=<name>`, call it through the
      call tool of its kind;
+     one search takes several queries at once (`queries`, one per step). Sites, apps, containers and nodes take their
+     name in place of the id, a site also its domain;
    - full (`?profile=full` or `--profile=full`; the Connection card's Claude Code and SSH commands use it): one tool
      per operation, named `<domain>_<verb>` (`backups_get`, `panel_doctor`, `jobs_wait`), called directly.
 
