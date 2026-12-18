@@ -44,6 +44,7 @@ none of the PHP guards.
 - **Maintenance mode** answers every request with code 503 and a stub page.
 
 If you turn off a site's access log, the site also drops out of analytics, Shield autoban and **Logs**.
+**Skip successful static files** shortens the log while the site stays in analytics.
 
 ## Web server
 

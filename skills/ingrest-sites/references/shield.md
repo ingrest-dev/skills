@@ -49,6 +49,7 @@ site's WAF mode: **Log** only records hits, **Block** rejects requests.
 - False positives are removed with exclusions: a CRS rule number, optionally a variable, a path and sites.
 - In **Block** mode a request whose body cannot be parsed (JSON or multipart, for example) is rejected with 400.
 - WAF does not inspect response bodies.
+- WAF does not inspect files a static site simply serves from disk.
 
 ## Countries and networks
 

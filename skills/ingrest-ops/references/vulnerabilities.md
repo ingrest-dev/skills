@@ -32,7 +32,9 @@ New data is checked every hour, and everything is rescanned once a day.
 - **EPSS**: the probability of exploitation; the CVE IDs found are sent to api.first.org.
 - **Internet-facing**: a public site, host networking or a port published beyond localhost.
 
-KEV and EPSS are on by default. The list is sorted by severity, then by KEV and EPSS.
+KEV and EPSS are on by default.
+
+The list starts with exploited advisories (KEV) and those fixable in running code.
 
 ## Response
 

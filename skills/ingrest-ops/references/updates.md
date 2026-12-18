@@ -47,3 +47,5 @@ settings. Docker packages are excluded from automatic updates. Packages are not 
 
 The web server and components (panel containers and host tools) roll back with **Roll back** too; automatic updates then skip that
 version.
+
+A web server too old for the new panel is updated along with it, even when the policy only notifies.

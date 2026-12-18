@@ -31,9 +31,10 @@ The MCP server is on by default.
 - Replies are short: search in the **Compact** set gives one line per tool with its arguments and names the list its ids
   come from; one search takes several queries at once. Long lists come in pages of 50, history (jobs, audit, updates,
   runs) as the newest 20. Lists over 8 KiB come compact: empty fields dropped, long texts cut with their size, log lines
-  grouped into patterns, one line per vulnerability and target; `detail=full` returns every field.
+  grouped into patterns, one line per vulnerability and target. `detail=full` returns every field.
 - Sites, apps, containers and nodes can be named in place of their id, a site also by its domain. Time filters take
   `1h`, `30m`, `2d`.
+- `report_get` sums up the server for a period in one call and points out what needs attention.
 - **Confirm destructive actions**: the plan waits until a person approves it in the panel.
 - OAuth clients connect on their own; a person approves the sign-in in the panel and picks the access level.
 - The **Connection** card has ready setup for Claude Code, Codex (`config.toml` or `codex mcp login`), Claude and

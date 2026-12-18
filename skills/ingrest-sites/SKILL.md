@@ -118,7 +118,9 @@ Settings worth discussing with the user, with the reason for each:
   to **Session** in the pooler settings.
 - Read-only role for analytics and reporting tools.
 - No SQL console in the UI: with MCP, `postgres_query` runs read-only SQL (it needs the `sudo` scope).
-- Major upgrades keep the old data in a separate volume until the user confirms the result.
+- Major upgrades keep the old data in a separate volume until the user confirms the result. A replica or an instance
+  with replicas cannot take one: remove the replicas first and add them again after. After an upgrade to 19, full text
+  search and pg_trgm indexes are rebuilt; searches through them can be inexact until that ends.
 
 ## Shield and WAF
 

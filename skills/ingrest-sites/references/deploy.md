@@ -44,6 +44,8 @@ are not passed to previews. Runtime variables apply on restart, build variables 
 
 The last 5 releases are kept. **Roll back** runs a saved image without a rebuild.
 
+Through the API and MCP, a deploy with `dry_run` shows its plan without deploying.
+
 ## Previews
 
 A pull request gets a copy of the app at `<app>-pr-<number>.<domain>`; this needs a wildcard DNS record. A preview is

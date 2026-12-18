@@ -9,7 +9,8 @@
 - **New instance**: an `ingrest-pg-<name>` container with a volume and a network of the same name for apps. The port is
   published only on 127.0.0.1. The superuser password is generated and stored encrypted.
 - **Connect server**: an external PostgreSQL; the connection is checked before saving.
-- The panel installs PostgreSQL 18. Instances on older versions work but get no new releases: upgrade them to 18.
+- The panel installs PostgreSQL 18 and 19; new instances get 19 by default. Instances on older versions work but get no
+  new releases: upgrade them with a major upgrade.
 
 ## Databases and roles
 
@@ -50,5 +51,8 @@ briefly restarts the container. A replica can be promoted to primary: the panel 
   maintenance window if the update policy allows it, or by hand at any time.
 - **Major upgrade** first checks the size, free space and extensions, then runs `pg_upgrade`. The old data stays in a
   separate volume until you confirm the result or roll back.
+- A replica or an instance with replicas cannot take a major upgrade: remove the replicas and add them again after it.
+- After an upgrade to 19 the panel rebuilds full text search and pg_trgm indexes; until then, searches through them can
+  be inexact.
 
 There is no SQL console in the panel: run queries through the API or MCP.

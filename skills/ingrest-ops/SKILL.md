@@ -98,7 +98,8 @@ the pre-update snapshot, losing later changes, only when the update changed its 
 - Pick an engine in **Vulnerabilities → Settings**: **Trivy** (the docs' recommendation; about 2 GB of disk, the
   database stays on the server; an extra OSV lookup is on by default and can be turned off) or **OSV.dev API** (no
   database; sends app package names and the server IP to api.osv.dev). EPSS sends the CVE IDs found to api.first.org.
-- Work the list from the top: severity, then KEV (exploited now), then EPSS. Internet-facing findings first.
+- Work the list from the top: it starts with exploited advisories (KEV) and those fixable in running code.
+  Internet-facing findings first.
 - Fix by updating the image or package; **Ignore** only with a reason and an expiry.
 - **Policies** can quarantine a site or stop a container on exploited critical findings; suggest notify first, then
   stricter policies once the list is clean.
@@ -112,7 +113,8 @@ the pre-update snapshot, losing later changes, only when the update changed its 
   It works even with the firewall off. To serve the panel only on a VPN interface, pick it in **Settings → Panel access**.
 - **fail2ban** for SSH: install it in the **fail2ban** tab.
 - SSH (**Settings → SSH**): make sure key login works in a second session before turning off password login. A
-  port or address change must be confirmed within 3 minutes.
+  port or address change must be confirmed within 3 minutes. **Root login** turns off only when a terminal user can
+  sign in over SSH and get root through sudo.
 - Panel: a domain with a certificate, TOTP with saved recovery codes, a passkey. Consider **Only through the web server**
   or a private network for the panel port.
 

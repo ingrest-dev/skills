@@ -29,6 +29,7 @@ notices them and warns.
 - **Outbound**: bans on outbound connections; they do not apply with the firewall off.
 - **Addresses**: allow and block lists, including Shield autoban bans.
 - **Countries and lists**: blocking countries and external address lists, updated every 6 hours. Needs GeoIP databases.
+  Ready lists include FireHOL levels 1–3.
 - **fail2ban**: install and settings: 5 failed logins in 10 minutes mean a one-hour ban, repeat bans grow up to 30 days.
 
 The dropped packet log is off by default; when on, entries show in **Logs**.
@@ -39,5 +40,6 @@ sshd settings are in **Settings → SSH**: port, addresses, password login, root
 
 - A new port or address has to be confirmed within 3 minutes, or sshd returns to the previous settings.
 - The panel will not save a change after which neither root nor any sudo user can sign in.
+- **Root login** turns off only if a terminal user can sign in over SSH and get root through sudo.
 - Every 10 minutes the panel checks for accounts with uid 0, new users with a shell and SSH keys added outside the panel,
   and reports them.
