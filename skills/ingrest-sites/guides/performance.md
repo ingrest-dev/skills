@@ -42,8 +42,8 @@ The largest gain for a static site or a built frontend usually comes from the fi
 - **Images**: WebP or AVIF in the right size often saves more than any server setting.
 - **HTTP/3 is not a speed button: leave it off unless there is a reason.** It can help clients on mobile and lossy
   networks, a mobile app for example. On fast, stable connections it often gives nothing or is slower than HTTP/2, and
-  the web server spends about twice the CPU per request. The panel may recommend it from the number of browser requests alone:
-  treat that as something to test, not to apply. To try it, allow QUIC in **Web server → Performance**, turn it on for one site,
+  the web server spends about twice the CPU per request. An older panel may list it under **Recommendations** from the
+  number of browser requests alone: that is not a reason to turn it on. To try it, allow QUIC in **Web server → Performance**, turn it on for one site,
   open UDP 443 in the provider's firewall too, and compare load times for real users and CPU before and after.
 
 ## 3. Pages from an app
@@ -112,7 +112,7 @@ on.
 
 ## A short order for most servers
 
-1. Go through **Recommendations** for the busiest site and apply what fits; HTTP/3 only after a test.
+1. Go through **Recommendations** for the busiest site and apply what fits.
 2. Ready compressed copies and browser cache for the frontend.
 3. The slowest queries, then PostgreSQL settings for the memory it may really use.
 4. Microcache or a cache by time on public pages.
