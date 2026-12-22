@@ -21,17 +21,17 @@ metadata:
    - full (`?profile=full` or `--profile=full`; the Connection card's Claude Code and SSH commands use it): one tool
      per operation, named `<domain>_<verb>` (`backups_get`, `panel_doctor`, `jobs_wait`), called directly.
 
-   Follow `job_id` with `jobs_wait id=<job_id>` (`timeout_s` up to 55) until `done`. Destructive tools return a plan first: show it and call again with the same
-   `plan_id` only after the user agrees. `mcp_whoami` shows what this connection may do. On a multi-server panel pass
-   `node` (ids from `nodes_list`).
+   Follow `job_id` with `jobs_wait id=<job_id>` (`timeout_s` up to 55) until `done`. Destructive tools return a plan
+   first: show it and call again with the same `plan_id` only after the user agrees. `mcp_whoami` shows what this
+   connection may do. On a multi-server panel pass `node` (ids from `nodes_list`).
 
    Most changes (creating sites, backup sets, settings) are marked destructive in the panel. A connection without
-   `mcp:destructive` (a token without that scope, or `ingrest mcp` without `--destructive`) hides them or offers only a
-   `dry_run` preview. Then stop and tell the user what is missing and how to grant it (the scope on the token, or
-   `--destructive` on the bridge); every such call still goes through a plan, and **Confirm destructive actions** can
-   make a person approve it in the panel. Never get around the connection's limits yourself: no second MCP session with
-   more rights, no `ingrest mcp --destructive` over SSH, no calls to the local socket or the API to do what the
-   connection refuses. Agreement to "the changes" is not agreement to more rights.
+   `mcp:destructive` (a token without that scope, or `ingrest mcp` without `--destructive`) hides them or offers only
+   a `dry_run` preview. Then stop and tell the user what is missing and how to grant it (the scope on the token, or
+   `--destructive` on the bridge); every such call still goes through a plan, and the approval switch in the MCP
+   settings can make a person approve it in the panel. Never get around the connection's limits yourself: no second
+   MCP session with more rights, no `ingrest mcp --destructive` over SSH, no calls to the local socket or the API to
+   do what the connection refuses. Agreement to "the changes" is not agreement to more rights.
 2. **No MCP**: guide the user through the panel with its labels, or help connect MCP (below).
 3. **SSH**: for lost access and recovery commands (`sudo ingrest ...`).
 
@@ -166,7 +166,9 @@ Token advice (**API and MCP → New token**):
   `mcp:destructive` the agent can read and preview, but not create sites, backup sets and most settings. Many
   dangerous operations (new cron jobs, containers, a terminal) need `sudo` in addition to their area's write.
 - Set an expiry and **Works only from**. Keep the token in an environment variable, never in a repository.
-- Turn on **Confirm destructive actions** (off by default) so every dangerous plan waits for a person in the panel.
+- **Approval of destructive actions** (**Confirm destructive actions** in older panels; off by default) makes dangerous
+  plans wait for a person in the panel. Where it has modes, **Every call** asks each time, **For a time** opens access
+  for one connection until the time runs out.
 - **Read-only** in the MCP settings hides every tool that changes the server.
 
 ## Several servers

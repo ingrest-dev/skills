@@ -28,12 +28,12 @@ Pick the first channel that is available:
    a yes.
 
    Most changes (creating sites, backup sets, settings) are marked destructive in the panel. A connection without
-   `mcp:destructive` (a token without that scope, or `ingrest mcp` without `--destructive`) hides them or offers only a
-   `dry_run` preview. Then stop and tell the user what is missing and how to grant it (the scope on the token, or
-   `--destructive` on the bridge); every such call still goes through a plan, and **Confirm destructive actions** can
-   make a person approve it in the panel. Never get around the connection's limits yourself: no second MCP session with
-   more rights, no `ingrest mcp --destructive` over SSH, no calls to the local socket or the API to do what the
-   connection refuses. Agreement to "the changes" is not agreement to more rights.
+   `mcp:destructive` (a token without that scope, or `ingrest mcp` without `--destructive`) hides them or offers only
+   a `dry_run` preview. Then stop and tell the user what is missing and how to grant it (the scope on the token, or
+   `--destructive` on the bridge); every such call still goes through a plan, and the approval switch in the MCP
+   settings can make a person approve it in the panel. Never get around the connection's limits yourself: no second
+   MCP session with more rights, no `ingrest mcp --destructive` over SSH, no calls to the local socket or the API to
+   do what the connection refuses. Agreement to "the changes" is not agreement to more rights.
 2. **No MCP**: guide the user through the panel with its exact labels (below), or offer to connect MCP (`ingrest-ops`).
 3. **SSH**: only for what the panel cannot do. Never edit generated nginx files or `/opt/ingrest` by hand: the panel
    rewrites them on the next apply and raises a "Changed outside the panel" alert. Stack compose files edited on disk
@@ -126,8 +126,10 @@ Settings worth discussing with the user, with the reason for each:
 
 A cautious rollout in steps; going straight to blocking is the user's call:
 
-1. Site mode **Log**, a few days of traffic, review matches.
-2. Add **Presets** (scanners, WordPress probes, 600 requests a minute per address), then mode **Rules**.
+1. Site mode **Log**, then add **Presets** for the sites they fit (scanners, WordPress probes but not on WordPress sites,
+   600 requests a minute per address). Without rules **Log** records nothing.
+2. After a few days of traffic review the matches, then mode **Rules**. **Log** does not test the rate limit: compare it
+   with real traffic.
 3. **Autoban** once rules look clean.
 4. WAF: turn on the ModSecurity module in **Web server → Modules and image**, set the site's WAF mode to **Log**,
    add exclusions for false positives (CRS rule number, optionally variable and path), then **Block**. In Block mode an
@@ -140,9 +142,10 @@ When the user asks to speed something up, or what can be tuned, read [guides/per
 where to measure, what each setting gives and costs, and a short order of work. The essentials:
 
 - Start from the site's own traffic: `sites_list_recommendations`, then backend p95 and slow queries.
-- For a built frontend the best return is usually `.br`, `.zst` and `.gz` copies made by the build: nginx sends them as they are.
+- For a built frontend the best return is usually `.br`, `.zst` and `.gz` copies made by the build: nginx sends them
+  as they are.
 - **Microcache** and the response cache are only for pages that are the same for everyone, or with the login cookie in
-  **Bypass on cookie**.
+  **Bypass on cookie** (letters, digits and `_` only; the guide says what to do with other names).
 
 ## Troubleshooting
 
