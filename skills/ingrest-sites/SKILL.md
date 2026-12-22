@@ -1,6 +1,6 @@
 ---
 name: ingrest-sites
-description: Set up and troubleshoot sites, domains, TLS certificates, git deploys, Docker apps and PostgreSQL on a server that runs the Ingrest panel. Use this skill when the user works with an Ingrest server and wants to add a site or domain, issue a certificate, deploy an app from git or compose, choose a site type or deploy strategy, protect a site with Shield or the WAF, or fix a site that does not open, a certificate that fails, or a deploy that does not start.
+description: Set up and troubleshoot sites, domains, TLS certificates, git deploys, Docker apps and PostgreSQL on a server that runs the Ingrest panel. Use this skill when the user works with an Ingrest server and wants to add a site or domain, issue a certificate, deploy an app from git or compose, choose a site type or deploy strategy, protect a site with Shield or the WAF, make a slow site, app or database faster (compression, caching, logs, PostgreSQL and kernel settings), or fix a site that does not open, a certificate that fails, or a deploy that does not start.
 license: Apache-2.0
 compatibility: For servers running Ingrest. Works best with the panel's MCP server connected; otherwise guides the user through the panel UI.
 metadata:
@@ -134,6 +134,16 @@ A cautious rollout in steps; going straight to blocking is the user's call:
    unparseable body (broken JSON, odd multipart) is rejected with 400: check APIs that accept unusual bodies.
 5. **Attack mode** only during an attack; it turns itself off after an hour.
 
+## Performance
+
+When the user asks to speed something up, or what can be tuned, read [guides/performance.md](guides/performance.md):
+where to measure, what each setting gives and costs, and a short order of work. The essentials:
+
+- Start from the site's own traffic: `sites_list_recommendations`, then backend p95 and slow queries.
+- For a built frontend the best return is usually `.br`, `.zst` and `.gz` copies made by the build: nginx sends them as they are.
+- **Microcache** and the response cache are only for pages that are the same for everyone, or with the login cookie in
+  **Bypass on cookie**.
+
 ## Troubleshooting
 
 | Symptom | Check |
@@ -151,6 +161,8 @@ A cautious rollout in steps; going straight to blocking is the user's call:
 | A PHP script in `uploads/`, `tmp/`, `storage/`, `vendor/`, `wp-content/cache/` or similar answers 404 | PHP-FPM routes do not run PHP from upload, cache and library folders. If the app really needs it, add a `location ^~ /path/` block with a nested PHP location in **Own directives**. |
 
 ## References
+
+Own guide: [performance](guides/performance.md).
 
 Docs synced with this skill, read the page you need:
 [sites](references/sites.md), [certificates](references/certificates.md), [shield](references/shield.md),

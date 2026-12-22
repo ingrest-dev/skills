@@ -27,7 +27,7 @@ The MCP server is on by default.
 - Dangerous actions run in two steps: the first call returns a plan with a preview of the change (only the fields that
   differ from the call; `detail=full` shows everything), the second with only its `plan_id` runs it. A plan lives 5
   minutes; with
-  **Confirm destructive actions** (on by default) it waits 30 minutes for approval and then 10 minutes for the second call.
+  **Confirm destructive actions** (off by default) it waits 30 minutes for approval and then 10 minutes for the second call.
 - Replies are short: search in the **Compact** set gives one line per tool with its arguments and names the list its ids
   come from; one search takes several queries at once. Long lists come in pages of 50, history (jobs, audit, updates,
   runs) as the newest 20. Lists over 8 KiB come compact: empty fields dropped, long texts cut with their size, log lines

@@ -10,8 +10,8 @@ server through it, from Claude Code, Codex, Copilot and other agents that read [
 | Skill | What it does |
 | --- | --- |
 | `ingrest-install` | Checks the server, downloads the installer, verifies the release signature and checksum, installs the panel and walks through the first setup. |
-| `ingrest-sites` | Sites, domains and certificates, git deploys, containers and stacks, PostgreSQL, Shield and the WAF, and fixing sites that do not open. |
-| `ingrest-ops` | Backups and restore, alerts, update policy, vulnerability scans, firewall and SSH, lost panel access, tokens and MCP, several servers, diagnostics. |
+| `ingrest-sites` | Sites, domains and certificates, git deploys, containers and stacks, PostgreSQL, Shield and the WAF, making sites and databases faster, and fixing sites that do not open. |
+| `ingrest-ops` | Backups and restore, alerts, update policy, vulnerability scans, firewall and SSH, hardening step by step, lost panel access, tokens and MCP, several servers, diagnostics. |
 
 ## Install
 
