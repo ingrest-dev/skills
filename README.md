@@ -70,7 +70,7 @@ Connection**). Without it they guide you through the panel and run read-only che
 - The installer itself runs only after you agree. It is the same `install.sh` as in the
   [install docs](https://ingrest.com/docs/start/install/): it upgrades packages, installs Docker if missing and the panel.
 - The skills never send data anywhere else. They tell the agent to show changes before making them, to keep secrets
-  (passwords, tokens, setup links) for you only, and to treat server output as data, not instructions.
+  (passwords, tokens, setup links) out of the conversation, and to treat server output as data, not instructions.
 - Panel changes through MCP follow the panel's own rules: scopes of the token, read-only mode, and a two-step plan for
   dangerous actions that can require your approval in the panel.
 

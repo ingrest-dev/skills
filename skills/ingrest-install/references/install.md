@@ -9,11 +9,8 @@
 
 ## Install
 
-1. Run the installer as root:
-
-   ```sh
-   curl -fsSL https://github.com/ingrest-dev/ingrest/releases/latest/download/install.sh | sudo sh
-   ```
+1. Fetch the installer with this skill's `scripts/fetch-installer.sh`, which checks the release signature, and run it
+   as root.
 
 2. At the end the installer prints one-time links for creating the administrator. They are valid for 24 hours. Open one
    of them in a browser.
@@ -50,13 +47,12 @@ signature before they run the installer.
 | ------------------------ | -------------------------------------------------------- |
 | `INGREST_UPGRADE=0`      | Skips the system package upgrade before the install.     |
 | `INGREST_UPGRADE=1` | Upgrades system packages on a reinstall too. |
-| `INGREST_UNSIGNED=1` | Skips the release signature check; sha256 sums only. |
 | `INGREST_VERSION`        | Installs this version instead of the latest release.     |
 | `INGREST_BINARY`         | Installs the binary from a local file, no download.      |
 | `INGREST_RUNTIME=none`   | Does not install Docker.                                 |
 | `INGREST_UNSUPPORTED_OS` | `1` continues on a system that is not on the list above. |
 
-> **Tip:** Pass the variables to `sh`, not to `curl`: `curl … | sudo INGREST_UPGRADE=0 sh`.
+> **Tip:** Pass the variables to `systemd-run` as `--setenv=NAME=value`.
 
 ## Uninstall
 

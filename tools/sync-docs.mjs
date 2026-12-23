@@ -39,6 +39,17 @@ const pages = {
 
 const origin = "https://ingrest.com";
 
+const edits = {
+  "start/install": [
+    [
+      /Run the installer as root:\n\n\s*```sh\n\s*curl [^\n]*\| sudo sh\n\s*```/,
+      "Fetch the installer with this skill's `scripts/fetch-installer.sh`, which checks the release signature, and run it\n   as root.",
+    ],
+    [/^\| `INGREST_UNSIGNED=1`.*\n/m, ""],
+    [/^> \*\*Tip:\*\* Pass the variables to `sh`.*$/m, "> **Tip:** Pass the variables to `systemd-run` as `--setenv=NAME=value`."],
+  ],
+};
+
 function convert(src, page, known) {
   const fm = src.match(/^---\n([\s\S]*?)\n---\n/);
   if (!fm) throw new Error(`${page}: no frontmatter`);
@@ -60,6 +71,11 @@ function convert(src, page, known) {
   });
   const left = body.match(/<[A-Z][A-Za-z]*[\s/>]/);
   if (left) throw new Error(`${page}: unconverted component ${left[0]}`);
+  for (const [from, to] of edits[page] ?? []) {
+    if (!from.test(body)) throw new Error(`${page}: nothing matches ${from}`);
+    body = body.replace(from, to);
+  }
+  if (/curl[^\n|]*\|\s*sudo|INGREST_UNSIGNED/.test(body)) throw new Error(`${page}: unchecked install left`);
   body = body.replace(/\n{3,}/g, "\n\n").trim();
   return `# ${title}\n\n> Ingrest docs. Online: ${origin}/docs/${page}/\n\n${body}\n`;
 }
