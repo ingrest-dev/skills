@@ -26,8 +26,7 @@ The MCP server is on by default.
 - **Read-only** hides everything that changes the server.
 - Dangerous actions run in two steps: the first call returns a plan with a preview of the change (only the fields that
   differ from the call; `detail=full` shows everything), the second with only its `plan_id` runs it. A plan lives 5
-  minutes; with
-  **Confirm destructive actions** (off by default) it waits 30 minutes for approval and then 10 minutes for the second call.
+  minutes. A person can be asked first, see [Approval](#approval).
 - Replies are short: search in the **Compact** set gives one line per tool with its arguments and names the list its ids
   come from; one search takes several queries at once. Long lists come in pages of 50, history (jobs, audit, updates,
   runs) as the newest 20. Lists over 8 KiB come compact: empty fields dropped, long texts cut with their size, log lines
@@ -35,10 +34,26 @@ The MCP server is on by default.
 - Sites, apps, containers and nodes can be named in place of their id, a site also by its domain. Time filters take
   `1h`, `30m`, `2d`.
 - `report_get` sums up the server for a period in one call and points out what needs attention.
-- **Confirm destructive actions**: the plan waits until a person approves it in the panel.
 - OAuth clients connect on their own; a person approves the sign-in in the panel and picks the access level.
 - The **Connection** card has ready setup for Claude Code, Codex (`config.toml` or `codex mcp login`), Claude and
   ChatGPT (custom connector, OAuth sign-in) and Cursor.
+
+### Approval
+
+**Approval of destructive actions** in the MCP settings decides when an agent waits for a person. It is off by default.
+
+- **Off**: agents act on their own within the rights of their token.
+- **For a time**: outside an access window, destructive actions and tools that need `sudo` wait. The agent asks for access
+  with a reason and a length, you choose the time, up to 12 hours, and press **Open access**. Until it ends the
+  agent works without further questions; **Close now** ends it at once. **Approve once** lets a single call through.
+- **Every call**: each destructive action waits for its own approval.
+
+Requests wait 30 minutes under **MCP approvals**; a call you approved has to be repeated by the agent within 10 minutes.
+The alert rule **MCP approval** sends a notification.
+
+A window belongs to one connection. Agents that reach the panel through a shared gateway look like one connection, so the
+window opens for all of them. Approval covers MCP only: a token with `sudo` works over REST without it, so
+connect agents through OAuth.
 
 On the server itself, `sudo ingrest mcp` serves MCP over stdio through the local socket, with no token, with the `*` and
 `sudo` scopes; with `--destructive`, dangerous tools are available too, still in two steps. The panel's MCP settings
