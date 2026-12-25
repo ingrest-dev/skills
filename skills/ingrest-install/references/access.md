@@ -24,6 +24,20 @@ new address; otherwise nothing changes. A port change applies at once: the panel
 The main port then serves only the panel in the browser. If your provider has an external firewall, open this port too,
 or git provider webhooks will not arrive.
 
+## A server behind NAT
+
+Some providers do not assign the public IP to the server itself: its network interface has only a private address, for
+example `192.168.0.10`. The dashboard then offers **Set external address**. Enter the public IPv4 from your provider's
+control panel. If the panel has already filled one in, it is a guess: check it. You can change the address later in
+**Settings → System**.
+
+The external address is used in panel links, in `sudo ingrest url`, in the address other servers connect to and in the
+DNS check of sites. It does not change ports or firewall rules: if your provider has its own firewall, open the ports
+there yourself.
+
+If the server is reached only from the local network, choose **There is none**. After a move to another machine or a
+change of the private address, the panel stops using the old external address and asks again.
+
 ## Sign-in
 
 - The password is at least 12 characters.

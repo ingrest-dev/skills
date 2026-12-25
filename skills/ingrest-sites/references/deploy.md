@@ -32,8 +32,11 @@ for it. Start with **New app**.
 - **Volumes** keep data across releases and rollbacks. With **Zero-downtime** the old and new release share volumes
   during the switch; for SQLite pick **Recreate**.
 - Compose is always recreated, without a release command or its own volumes. By default the compose file may not use
-  privileged mode, host namespaces or the Docker socket, capabilities, devices, or host paths outside the release.
-  **Host access** lifts this: then anyone who can push to the repository gets root on the server.
+  privileged mode, host namespaces or the Docker socket, capabilities, devices, host paths outside the release, or
+  networks with a driver other than bridge: macvlan and ipvlan put the container on the server's network past the
+  firewall. **Host access** lifts this: then anyone who can push to the repository gets root on the server.
+- Volumes and networks outside the app, for example of a database or another app, have to be allowed by name in
+  **External volumes** and **External networks**. A deploy that names any other one stops and says which.
 
 ## Variables
 

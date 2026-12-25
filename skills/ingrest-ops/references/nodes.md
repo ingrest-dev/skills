@@ -8,7 +8,8 @@ controller itself, over TLS with pinned certificates, so it needs no open port.
 ## Connect
 
 1. On the controller, in **Nodes**, turn on the **Node endpoint** (TCP 42010 by default). The panel opens this port in
-   its firewall.
+   its firewall. If the controller is behind NAT, set its
+   [external address](access.md) first.
 2. Create a join code. It is single-use, valid for an hour and gives the controller full access to the server, sudo
    actions included.
 3. On the other server, run `sudo ingrest node join <code>` or paste the code in its **Nodes** section.
